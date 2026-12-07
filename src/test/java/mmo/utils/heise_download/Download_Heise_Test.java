@@ -7,18 +7,19 @@
 
 package mmo.utils.heise_download;
 
-import org.testng.annotations.*;
-
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 public class Download_Heise_Test
 {
-	@BeforeMethod
-	public void setUpBrowser() {
+	@BeforeAll
+	public static void setUpBrowser() {
 		// done in called code ...
 	}
 
-	@AfterMethod
-	public void closeBrowser() {
+	@AfterAll
+	public static void closeBrowser() {
 		// done in called code already...
 	}
 
