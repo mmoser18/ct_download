@@ -4,174 +4,41 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"
 	>
 	<modelVersion>4.0.0</modelVersion>
+	
+		<!-- we import my default parent pom: -->
+	<parent>
+		<groupId>mmo.utils</groupId>
+		<artifactId>common-parent</artifactId>
+		<version>1.0.0</version>
+	</parent>
+	
 	<groupId>mmo.utils.selenium_scripts</groupId>
 	<artifactId>heise_download</artifactId>
-	<version>2.2.1</version>
+	<version>2.2.2</version>
 	<name>heise_download</name>
 	<packaging>jar</packaging>
 	
-	<properties>
-		<maven.compiler.source>25</maven.compiler.source>
-		<maven.compiler.target>25</maven.compiler.target>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
-		<maven-assembly-plugin.version>3.8.0</maven-assembly-plugin.version>
-		<versions-maven-plugin.version>2.21.0</versions-maven-plugin.version>
-		<lombok.version>1.18.48</lombok.version>
-		<slf4j.version>2.0.20</slf4j.version>
-		<selenium.version>4.54.0</selenium.version>
-		<commons-cli.version>1.11.0</commons-cli.version>
-	</properties>
-
-	<dependencyManagement>
-		<dependencies>
-			<!-- Lombok - generates setters and getters and allows for other goodies like @Slf4j, toString(), etc. -->
-			<dependency>
-				<groupId>org.projectlombok</groupId>
-				<artifactId>lombok</artifactId>
-				<version>${lombok.version}</version>
-				<scope>provided</scope>
-			</dependency>
-			<!-- -->
-			<dependency>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>versions-maven-plugin</artifactId>
-				<version>2.25.3</version>
-			</dependency>
-		</dependencies>
-	</dependencyManagement>
-
 	<dependencies>
-		<!-- Lombok - generates setters and getters and allows for other goodies like @Slf4j, toString(), etc. -->
-		<dependency>
-			<groupId>org.projectlombok</groupId>
-			<artifactId>lombok</artifactId>
-			<type>jar</type>
-			<scope>provided</scope>
-		</dependency>
-
 		<!-- https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
 			<artifactId>selenium-java</artifactId>
-			<version>${selenium.version}</version>
 		</dependency>
 
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
 			<artifactId>selenium-chrome-driver</artifactId>
-			<version>${selenium.version}</version>
 		</dependency>
 
 		<!-- https://mvnrepository.com/artifact/commons-cli/commons-cli -->
 		<dependency>
 			<groupId>commons-cli</groupId>
 			<artifactId>commons-cli</artifactId>
-			<version>${commons-cli.version}</version>
-		</dependency>
-
-		<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-simple -->
-		<dependency>
-			<groupId>org.slf4j</groupId>
-			<artifactId>slf4j-simple</artifactId>
-			<version>${slf4j.version}</version>
-		</dependency>
-
-		<dependency>
-			<groupId>org.slf4j</groupId>
-			<artifactId>slf4j-api</artifactId>
-			<version>${slf4j.version}</version>
-		</dependency>
-
-		<!-- https://mvnrepository.com/artifact/org.testng/testng -->
-		<dependency>
-			<groupId>org.testng</groupId>
-			<artifactId>testng</artifactId>
-			<version>7.12.0</version>
-			<scope>test</scope>
-		</dependency>
-		
-		<!-- Plugin for library version checks and updates
-		     Source: https://mvnrepository.com/artifact/org.codehaus.mojo/versions-maven-plugin 
-		-->
-		<dependency>
-			<groupId>org.codehaus.mojo</groupId>
-			<artifactId>versions-maven-plugin</artifactId>
-			<scope>compile</scope>
 		</dependency>
 	</dependencies>
 
 	<build>
-		<pluginManagement>
-			<plugins>
-				<plugin>
-					<groupId>org.apache.maven.plugins</groupId>
-					<artifactId>maven-compiler-plugin</artifactId>
-					<version>${maven-compiler-plugin.version}</version>
-					<configuration>
-						<!-- put Lombok on the APT path
-							Without this I got lots of compile errors re. missing "log"-variables 
-							(obviously "@Slf4j" had not been properly resolved...). 
-							See https://stackoverflow.com/questions/79738546/maven-lombok-slf4j-on-jdk-21-cannot-find-symbol-variable-log-even-though 
-						-->
-						<annotationProcessorPaths>
-							<path>
-								<groupId>org.projectlombok</groupId>
-								<artifactId>lombok</artifactId>
-								<version>${lombok.version}</version>
-							</path>
-						</annotationProcessorPaths>
-						<!-- -->
-					</configuration>
-				</plugin>
-
-				<plugin>
-					<groupId>org.apache.maven.plugins</groupId>
-					<artifactId>maven-assembly-plugin</artifactId>
-					<version>${maven-assembly-plugin.version}</version>
-				</plugin>
-				<plugin>
-					<groupId>org.codehaus.mojo</groupId>
-					<artifactId>versions-maven-plugin</artifactId>
-					<version>${versions-maven-plugin.version}</version> <!-- why does this have to be redeclared? -->
-					<configuration>
-						<processDependencyManagement>false</processDependencyManagement>
-						<processPluginDependenciesInPluginManagement>false</processPluginDependenciesInPluginManagement>
-						<!-- Ignore unstable versions globally: -->
-						<ignoredVersions>
-							<ignoredVersion>.*-M.*</ignoredVersion>
-							<ignoredVersion>.*-alpha.*</ignoredVersion>
-							<ignoredVersion>.*-Alpha.*</ignoredVersion>
-							<ignoredVersion>.*-beta.*</ignoredVersion>
-							<ignoredVersion>.*-Beta.*</ignoredVersion>
-							<ignoredVersion>.*-b\d*</ignoredVersion> <!---b06 -->
-							<ignoredVersion>.*-rc.*</ignoredVersion>
-							<ignoredVersion>.*-RC.*</ignoredVersion>
-							<ignoredVersion>.*\.Dev.*</ignoredVersion>
-							<ignoredVersion>.*-SNAPSHOT</ignoredVersion>
-						</ignoredVersions>
-						<!-- Example: Exclude specific project dependencies ->
-						<dependencyExcludes>
-							<dependencyExclude>org.slf4j:slf4j-simple</dependencyExclude>
-							<dependencyExclude>dom4j:dom4j</dependencyExclude>
-						</dependencyExcludes>
-						<!- -->
-						<!-- Example: Exclude plugin transitive dependencies ->
-						<pluginDependencyExcludes>
-							<pluginDependencyExclude>
-								org.codehaus.plexus:plexus-utils</pluginDependencyExclude>
-						</pluginDependencyExcludes>
-						<!- -->
-					</configuration>
-				</plugin>
-			</plugins>
-		</pluginManagement>
-		
 		<plugins>
-			<plugin>
-				<artifactId>maven-compiler-plugin</artifactId>
-			</plugin>
-
 			<plugin>
 				<artifactId>maven-assembly-plugin</artifactId>
 				<configuration>
@@ -197,18 +64,7 @@
 					</execution>
 				</executions>
 			</plugin>
-			<!-- disabling the creation of the default .jar below didn't work but caused other errors :-( How can one disable that without an error? ->
-			<plugin>
-				<artifactId>maven-jar-plugin</artifactId>
-				<version>2.3.1</version>
-				<executions>
-					<execution>
-						<id>default-jar</id>
-						<phase>none</phase>
-					</execution>
-				</executions>
-			</plugin>
-			<!- -->
+
 			<plugin> <!-- found this solution here: https://stackoverflow.com/questions/5016467/only-create-executable-jar-with-dependencies-in-maven:
 			              instead of avoiding the creation of the default.jar we rename it and rename the 'jar-with-dependencies' as well -->
 				<artifactId>maven-antrun-plugin</artifactId>
@@ -231,11 +87,6 @@
 						</configuration>
 					</execution>
 				</executions>
-			</plugin>
-			
-			<plugin>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>versions-maven-plugin</artifactId>
 			</plugin>
 		</plugins>	
 	</build>
